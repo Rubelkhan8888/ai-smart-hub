@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="AI Smart Hub — free AI writing tools for stories, scripts, ideas and chat.">
+  <title>AI Smart Hub — Your AI workspace</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a30;--line:#273451;--muted:#9eacc8;--text:#f4f7ff;--blue:#6d8cff;--cyan:#4dd8c7}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2a55 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
+    .wrap{max-width:1120px;margin:auto;padding:26px 20px 60px}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:52px}
+    .brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--cyan)}.nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    .hero{text-align:center;max-width:760px;margin:0 auto 34px}.pill{display:inline-block;border:1px solid #39517d;background:#172445;color:#b9caff;padding:6px 12px;border-radius:99px;font-size:12px}
+    h1{font-size:clamp(36px,7vw,62px);line-height:1.06;letter-spacing:-2px;margin:18px 0}.grad{background:linear-gradient(90deg,#91a8ff,#5ce0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:17px}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+    .tool{background:#121a30;border:1px solid var(--line);border-radius:15px;padding:17px;text-align:left;color:var(--text);cursor:pointer;transition:.2s}
+    .tool:hover,.tool.active{border-color:#718cff;background:#192747;transform:translateY(-2px)}.tool b{display:block;margin:7px 0 2px}.tool small{color:var(--muted)}
+    .icon{font-size:23px}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:rgba(18,26,48,.94);border:1px solid var(--line);border-radius:18px;padding:22px}
+    label{display:block;font-weight:650;margin:0 0 8px}textarea,input{width:100%;background:#0c1428;color:var(--text);border:1px solid #344361;border-radius:11px;padding:13px;font:inherit;outline:none}
+    textarea{min-height:190px;resize:vertical}textarea:focus,input:focus{border-color:var(--blue)}.field{margin-bottom:15px}
+    .btn{border:0;border-radius:11px;background:linear-gradient(100deg,#6d8cff,#4b72e8);color:white;font-weight:750;padding:12px 18px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}
+    .muted{color:var(--muted)}.output{white-space:pre-wrap;min-height:240px;color:#e4ebff;background:#0c1428;border:1px solid #344361;border-radius:11px;padding:15px;overflow-wrap:anywhere}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.tiny{font-size:12px;color:var(--muted)}
+    .section{margin-top:50px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
+    footer{border-top:1px solid var(--line);margin-top:50px;padding-top:22px;color:var(--muted);font-size:13px}
+    @media(max-width:760px){.tools{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav{margin-bottom:35px}.nav a{margin-left:8px}}
+  </style>
+</head>
+<body><main class="wrap">
+  <nav class="nav"><div class="brand">✦ AI <span>SMART HUB</span></div><div><a href="#tools">Tools</a><a href="#plans">Plans</a></div></nav>
+  <header class="hero"><span class="pill">✧ YOUR ALL-IN-ONE AI WORKSPACE</span><h1>Create more.<br><span class="grad">Imagine faster.</span></h1><p>Write stories, create video scripts, generate fresh ideas and chat with AI — all in one simple place.</p></header>
+  <section id="tools">
+    <div class="tools">
+      <button class="tool active" data-tool="story"><span class="icon">📖</span><b>Story Generator</b><small>Turn an idea into a story</small></button>
+      <button class="tool" data-tool="script"><span class="icon">🎬</span><b>Video Script</b><small>Hooks, scenes and voiceover</small></button>
+      <button class="tool" data-tool="writer"><span class="icon">✍️</span><b>AI Writer</b><small>Posts, emails and ideas</small></button>
+      <button class="tool" data-tool="chat"><span class="icon">💬</span><b>AI Chat</b><small>Ask questions and learn</small></button>
+    </div>
+    <div class="workspace">
+      <section class="panel">
+        <div class="row"><h2 id="toolTitle" style="margin:0">📖 Story Generator</h2><span class="tiny">Powered by Gemini</span></div>
+        <div class="field"><label for="prompt">What should AI create?</label><textarea id="prompt" maxlength="5000" placeholder="Example: Write an inspiring 2-minute story about a young person who never gives up."></textarea></div>
+        <div class="field"><label for="language">Output language</label><select id="language" style="width:100%;background:#0c1428;color:white;border:1px solid #344361;border-radius:10px;padding:12px"><option>English</option><option>Bangla</option><option>Hindi</option><option>Spanish</option></select></div>
+        <button class="btn" id="generate">✨ Generate with AI</button>
+        <p class="tiny" id="status" aria-live="polite">Add your idea, then click Generate.</p>
+      </section>
+      <section class="panel"><div class="row"><h2 style="margin:0">Your result</h2><button class="btn" id="copy" style="padding:8px 12px">Copy</button></div><div class="output" id="result">Your AI-generated result will appear here.</div></section>
+    </div>
+  </section>
+  <section class="section" id="plans"><h2>Simple plans</h2><p class="muted">Start free. Premium options can be activated after payment and account systems are connected.</p>
+    <div class="cards"><div class="mini"><h3>Free</h3><p class="muted">Try the AI tools with usage limits.</p><b>Free to start</b></div><div class="mini"><h3>Pro</h3><p class="muted">Higher limits and advanced features — planned.</p><b>Coming soon</b></div><div class="mini"><h3>Affiliate picks</h3><p class="muted">Recommended creator tools and services.</p><b>Partner links — coming soon</b></div></div>
+  </section>
+  <footer><b>AI Smart Hub</b> · Built with Gemini API. AI responses may contain mistakes; review before publishing. <br>Privacy · Terms · Contact (add your own policy and contact details before public launch).</footer>
+</main>
+<script>
+const names={story:"📖 Story Generator",script:"🎬 Video Script Generator",writer:"✍️ AI Writer",chat:"💬 AI Chat"};
+let current="story";
+document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));btn.classList.add("active");current=btn.dataset.tool;document.getElementById("toolTitle").textContent=names[current];}));
+document.getElementById("generate").addEventListener("click",async()=>{
+ const prompt=document.getElementById("prompt").value.trim(), language=document.getElementById("language").value;
+ const status=document.getElementById("status"), result=document.getElementById("result"), button=document.getElementById("generate");
+ if(!prompt){status.textContent="Please enter an idea first.";return;}
+ button.disabled=true;status.textContent="Generating… please wait.";result.textContent="";
+ try{
+  const response=await fetch("https://YOUR-WORKER-https://ai-smart-hub-api.khanrkrubel423.workers.dev/generateURL.workers.dev/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool:current,prompt,language})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");
+  result.textContent=data.text||"No text returned.";status.textContent="Done! Review the result before using it.";
+ }catch(e){status.textContent="Error: "+e.message+" — check your Worker URL and API setup.";result.textContent="";}
+ finally{button.disabled=false;}
+});
+document.getElementById("copy").addEventListener("click",async()=>{const text=document.getElementById("result").textContent;try{await navigator.clipboard.writeText(text);document.getElementById("status").textContent="Copied to clipboard.";}catch{document.getElementById("status").textContent="Could not copy automatically.";}})
+</script></body></html>
