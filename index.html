@@ -61,11 +61,36 @@ document.getElementById("generate").addEventListener("click",async()=>{
  if(!prompt){status.textContent="Please enter an idea first.";return;}
  button.disabled=true;status.textContent="Generating… please wait.";result.textContent="";
  try{
-  const response=await fetch("https://YOUR-WORKER-https://ai-smart-hub-api.khanrkrubel423.workers.dev/generateURL.workers.dev/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool:current,prompt,language})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");
-  result.textContent=data.text||"No text returned.";status.textContent="Done! Review the result before using it.";
- }catch(e){status.textContent="Error: "+e.message+" — check your Worker URL and API setup.";result.textContent="";}
- finally{button.disabled=false;}
+const response = await fetch(
+  "https://ai-smart-hub-api.khanrkrubel423.workers.dev/generate",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      tool: current,
+      prompt: prompt,
+      language: language
+    })
+  }
+);
+
+const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(data.error || "Request failed");
+}
+
+result.textContent = data.text || "No text returned.";
+status.textContent = "Done! Review the result before using it.";
+
+} catch (e) {
+  status.textContent = "Error: " + e.message;
+  result.textContent = "";
+} finally {
+  button.disabled = false;
+}
 });
 document.getElementById("copy").addEventListener("click",async()=>{const text=document.getElementById("result").textContent;try{await navigator.clipboard.writeText(text);document.getElementById("status").textContent="Copied to clipboard.";}catch{document.getElementById("status").textContent="Could not copy automatically.";}})
 </script></body></html>
